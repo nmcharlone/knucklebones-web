@@ -117,13 +117,13 @@ Las dos partes se pueden hacer **en paralelo**. Mientras Juan termina `Column` y
 
 ### Nahue: partida, turnos y fin
 
-- [ ] **N1. `Game`:** crear la partida con 2 jugadores, sortear quién empieza (o usar `startingPlayer`).
-- [ ] **N2. `roll()`:** tira con `rollFn` y guarda `currentRoll`. No se puede tirar dos veces en el mismo turno.
-- [ ] **N3. `place()`:** validar (partida en curso, es su turno, ya tiró, columna con lugar), poner el dado y **destruir** los del mismo valor en la columna de enfrente del rival (`removeAll`).
-- [ ] **N4. Fin y turno:** si el que jugó llenó su tablero, `status = "finished"`; si no, pasa el turno y `currentRoll = null`.
-- [ ] **N5. `winner()`:** índice del ganador o `"draw"` si empatan.
-- [ ] **N6. Observer:** `subscribe(fn)` y avisar en cada tirada, jugada y fin (el evento puede decir cuántos dados se destruyeron, para el log).
-- [ ] **N7. Tests** en `Game.test.js`, usando `rollFn` fijo:
+- [x] **N1. `Game`:** crear la partida con 2 jugadores, sortear quién empieza (o usar `startingPlayer`).
+- [x] **N2. `roll()`:** tira con `rollFn` y guarda `currentRoll`. No se puede tirar dos veces en el mismo turno.
+- [x] **N3. `place()`:** validar (partida en curso, es su turno, ya tiró, columna con lugar), poner el dado y **destruir** los del mismo valor en la columna de enfrente del rival (`removeAll`).
+- [x] **N4. Fin y turno:** si el que jugó llenó su tablero, `status = "finished"`; si no, pasa el turno y `currentRoll = null`.
+- [x] **N5. `winner()`:** índice del ganador o `"draw"` si empatan.
+- [x] **N6. Observer:** `subscribe(fn)` y avisar en cada tirada, jugada y fin (el evento puede decir cuántos dados se destruyeron, para el log).
+- [x] **N7. Tests** en `Game.test.js`, usando `rollFn` fijo:
   - Colocar en columna llena: error y el estado no cambia
   - Jugar fuera de turno o sin haber tirado: error
   - Tirar dos veces en el mismo turno: error
