@@ -102,12 +102,12 @@ Las dos partes se pueden hacer **en paralelo**. Mientras Juan termina `Column` y
 
 ### Juan: tablero y puntaje
 
-- [ ] **J1. Armar el proyecto:** `npm init`, `"type": "module"`, instalar Vitest (`npm i -D vitest`), scripts `test` y `test:watch`, carpetas `src/logic` y `tests`. Subirlo primero para que Nahue lo tenga.
-- [ ] **J2. `Column`:** `dice`, `isFull`, `count`, `add`, `removeAll`.
-- [ ] **J3. Puntaje de columna:** `score()` con `valor × cantidad²`.
-- [ ] **J4. `Player`:** tablero de N columnas, `score()` total, `isBoardFull()`.
-- [ ] **J5. `rollDie`** en `dice.js`, con `sides` y `random` como parámetros.
-- [ ] **J6. Tests** en `Column.test.js` y `Player.test.js`:
+- [x] **J1. Armar el proyecto:** `npm init`, `"type": "module"`, instalar Vitest (`npm i -D vitest`), scripts `test` y `test:watch`, carpetas `src/logic` y `tests`. Subirlo primero para que Nahue lo tenga.
+- [x] **J2. `Column`:** `dice`, `isFull`, `count`, `add`, `removeAll`.
+- [x] **J3. Puntaje de columna:** `score()` con `valor × cantidad²`.
+- [x] **J4. `Player`:** tablero de N columnas, `score()` total, `isBoardFull()`.
+- [x] **J5. `rollDie`** en `dice.js`, con `sides` y `random` como parámetros.
+- [x] **J6. Tests** en `Column.test.js` y `Player.test.js`:
   - `[3]` = 3, `[2,5]` = 7, `[4,4]` = 16, `[4,4,4]` = 36, `[5,5,2]` = 22, `[6,6,6]` = 54, `[1,3,6]` = 10, columna vacía = 0
   - `add` en columna llena tira error
   - `removeAll` borra 1, 2 o 3 dados iguales y no toca los demás
