@@ -143,5 +143,5 @@ Las dos partes se pueden hacer **en paralelo**. Mientras Juan termina `Column` y
 ## Después
 
 - Interfaz con HTML, CSS y JS, usando Vite, que se engancha a `Game` como observador.
-- IA simple para jugar contra la compu.
-- Modo online (el servidor tira el dado para evitar trampas).
+- Jugadores los dos desde una misma pantalla 
+
