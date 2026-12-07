@@ -1,0 +1,270 @@
+:root {
+  --bg: #1d2321;
+  --felt: #26302c;
+  --felt-light: #2f3b36;
+  --line: #3e4c46;
+  --text: #ece6d8;
+  --muted: #a3a99f;
+  --die: #f3ecdc;
+  --pip: #2a2522;
+  --accent: #e0a43b;   /* 2 iguales */
+  --accent-2: #5fb3a1; /* 3 iguales */
+  --danger: #d9634a;
+  --radius: 12px;
+  --die-size: clamp(44px, 9vw, 64px);
+
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #26302b 0%, var(--bg) 70%);
+}
+
+[hidden] { display: none !important; }
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--felt-light);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #241a08;
+}
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:focus-visible, .column:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- Pantalla inicial ---------- */
+
+.setup {
+  display: grid;
+  gap: 14px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--felt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.setup-text { margin: 0; color: var(--muted); line-height: 1.4; }
+.setup label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.setup input {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Mesa ---------- */
+
+.table { display: grid; gap: 14px; }
+
+.status {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+kbd {
+  font: inherit;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--felt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.player.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(224, 164, 59, 0.15);
+}
+.player.winner { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+
+.info { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.name {
+  margin: 0;
+  font-size: 1.1rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.total { margin: 0; color: var(--muted); }
+.total-number { font-size: 1.8rem; font-weight: 700; color: var(--text); }
+.tray {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--die-size) + 8px);
+}
+.tray-empty { width: var(--die-size); height: var(--die-size); }
+
+/* ---------- Tablero ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  font: inherit;
+  color: inherit;
+  background: var(--felt-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: default;
+}
+.column:not(:disabled) { cursor: pointer; border-color: var(--muted); }
+.column:not(:disabled):hover {
+  border-color: var(--accent);
+  background: #36443e;
+}
+
+.slots { display: flex; flex-direction: column; gap: 6px; }
+
+/* Los dados de cada jugador se apilan hacia el centro de la mesa */
+.player.top .column { flex-direction: column-reverse; }
+.player.top .slots { flex-direction: column-reverse; }
+
+.column-score { font-weight: 700; color: var(--muted); }
+
+.slot-empty {
+  width: var(--die-size);
+  height: var(--die-size);
+  border-radius: 10px;
+  border: 2px dashed var(--line);
+}
+
+/* ---------- Dados ---------- */
+
+.die {
+  width: var(--die-size);
+  height: var(--die-size);
+  padding: 14%;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  background: var(--die);
+  border-radius: 10px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+.pip { width: 70%; aspect-ratio: 1; border-radius: 50%; }
+.pip.on { background: var(--pip); }
+
+.die.x2 { background: #f6d595; box-shadow: inset 0 -3px 0 #c58a25; }
+.die.x3 { background: #a9ddd1; box-shadow: inset 0 -3px 0 #3d8a79; }
+
+/* ---------- Animaciones ---------- */
+
+.die.rolled { animation: tumble 0.45s ease-out; }
+@keyframes tumble {
+  0%   { transform: rotate(-200deg) scale(0.4); opacity: 0; }
+  70%  { transform: rotate(15deg) scale(1.08); opacity: 1; }
+  100% { transform: rotate(0) scale(1); }
+}
+
+.die.new { animation: pop 0.25s ease-out; }
+@keyframes pop {
+  from { transform: scale(0.5); }
+  to   { transform: scale(1); }
+}
+
+.column.hit { animation: hit 0.5s ease-out; }
+@keyframes hit {
+  0%   { background: var(--danger); transform: translateX(0); }
+  20%  { transform: translateX(-5px); }
+  40%  { transform: translateX(5px); }
+  60%  { transform: translateX(-3px); }
+  100% { background: var(--felt-light); transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .die.rolled, .die.new, .column.hit { animation: none; }
+}
+
+/* ---------- Cartel de fin ---------- */
+
+.end-dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--felt);
+  color: var(--text);
+  padding: 28px;
+  text-align: center;
+  min-width: 280px;
+}
+.end-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.end-dialog h2 { margin: 0 0 8px; color: var(--accent); }
+.end-dialog p { margin: 0 0 20px; color: var(--muted); }
+.end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Pantallas angostas ---------- */
+
+@media (max-width: 560px) {
+  .player { grid-template-columns: 1fr; gap: 10px; }
+  .info {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+  }
+  .player.top .info { order: -1; }
+}

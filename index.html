@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knucklebones</title>
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="title">Knucklebones</h1>
+
+      <!-- Pantalla inicial: nombres de los dos jugadores -->
+      <form id="setup" class="setup">
+        <p class="setup-text">Dos jugadores, una misma pantalla. Se turnan para tirar el dado y elegir columna.</p>
+        <label>
+          Jugador 1
+          <input name="p0" maxlength="16" value="Jugador 1" autocomplete="off" />
+        </label>
+        <label>
+          Jugador 2
+          <input name="p1" maxlength="16" value="Jugador 2" autocomplete="off" />
+        </label>
+        <button type="submit" class="btn primary">Empezar partida</button>
+      </form>
+
+      <!-- Mesa de juego: jugador 2 arriba, jugador 1 abajo -->
+      <section id="table" class="table" hidden>
+        <article class="player top" data-player="1"></article>
+        <p id="status" class="status" aria-live="polite"></p>
+        <article class="player bottom" data-player="0"></article>
+        <p class="hint">Atajos: <kbd>Espacio</kbd> tira el dado, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> eligen columna.</p>
+      </section>
+
+      <dialog id="end-dialog" class="end-dialog">
+        <h2 id="end-title"></h2>
+        <p id="end-scores"></p>
+        <div class="end-actions">
+          <button id="rematch" class="btn primary">Revancha</button>
+          <button id="new-players" class="btn">Cambiar jugadores</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
