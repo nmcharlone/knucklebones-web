@@ -1,8 +1,9 @@
 import { Game } from './logic/Game.js';
 import { Player } from './logic/Player.js';
-import { renderPlayer, statusText, winnerText } from './ui/render.js';
+import { createDie, renderPlayer, statusText, winnerText } from './ui/render.js';
 import './style.css';
 
+const landing = document.querySelector('#landing');
 const setupForm = document.querySelector('#setup');
 const table = document.querySelector('#table');
 const statusEl = document.querySelector('#status');
@@ -15,6 +16,29 @@ const endDialog = document.querySelector('#end-dialog');
 let game = null;
 let names = ['Jugador 1', 'Jugador 2'];
 let unsubscribe = null;
+
+// --- Pantallas: portada, nombres y mesa ---
+
+const screens = { landing, setup: setupForm, table };
+function show(name) {
+  for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
+  document.body.dataset.screen = name;
+  window.scrollTo({ top: 0 });
+  if (name === 'setup') setupForm.querySelector('input').focus();
+}
+
+// Botones "Juguemos", logo y links del footer.
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-go]');
+  if (target) show(target.dataset.go);
+});
+
+// Dados de ejemplo de la portada.
+for (const slot of document.querySelectorAll('[data-die]')) {
+  const die = createDie(Number(slot.dataset.die), slot.hasAttribute('data-broken') ? 'broken' : '');
+  slot.replaceWith(die);
+}
+show('landing');
 
 // Game avisa cada cambio (roll, place, end). Como "place" se emite antes de
 // pasar el turno, juntamos los eventos de una jugada y dibujamos una sola vez
@@ -43,8 +67,7 @@ function startGame() {
   unsubscribe?.();
   game = new Game(names.map(n => new Player(n)));
   unsubscribe = game.subscribe(onGameEvent);
-  setupForm.hidden = true;
-  table.hidden = false;
+  show('table');
   render();
 }
 
@@ -115,7 +138,5 @@ document.querySelector('#new-players').addEventListener('click', () => {
   endDialog.close();
   unsubscribe?.();
   game = null;
-  table.hidden = true;
-  setupForm.hidden = false;
-  setupForm.querySelector('input').focus();
+  show('setup');
 });
