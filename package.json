@@ -1,0 +1,24 @@
+{
+  "name": "knucklebones-web",
+  "version": "1.0.0",
+  "description": "Juego web de **Knucklebones** (el minijuego de dados de *Cult of the Lamb*) para 2 jugadores, hecho desde cero.",
+  "homepage": "https://github.com/nmcharlone/knucklebones-web#readme",
+  "bugs": {
+    "url": "https://github.com/nmcharlone/knucklebones-web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nmcharlone/knucklebones-web.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
