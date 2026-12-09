@@ -9,7 +9,7 @@ Las reglas completas están en [`Knucklebones (Cult of the Lamb) reglas completa
 - 2 jugadores **en la misma pantalla**, por turnos. La versión online queda para más adelante.
 - **JavaScript puro con clases** (sin TypeScript).
 - La lógica del juego (el "backend") **no toca el DOM ni la red**: son objetos que se pueden testear solos.
-- Tests con **Vitest**. Vite se suma después, cuando hagamos la interfaz.
+- Tests con **Vitest** e interfaz con **Vite**.
 
 ## Reglas en una línea cada una
 
@@ -19,23 +19,63 @@ Las reglas completas están en [`Knucklebones (Cult of the Lamb) reglas completa
 - Puntaje de una columna: por cada valor, `valor × cantidad × cantidad`. El total es la suma de las 3 columnas.
 - La partida termina **apenas un tablero se llena**, sin turno extra para el otro. Gana quien tenga más puntos; si empatan, es **empate**.
 
-## Cómo correr los tests
+## Cómo correr el juego
 
-Requisito: [Node.js](https://nodejs.org/) 18 o más nuevo.
+Requisito: [Node.js](https://nodejs.org/) 22.12 o más nuevo (lo piden Vite y Vitest). Para ver qué versión tenés: `node -v`.
+
+1. Descargá el proyecto y entrá a la carpeta:
+
+   ```bash
+   git clone https://github.com/nmcharlone/knucklebones-web.git
+   cd knucklebones-web
+   ```
+
+2. Instalá las dependencias (Vite y Vitest). Se hace una sola vez:
+
+   ```bash
+   npm install
+   ```
+
+3. Levantá el juego:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Abrí **http://localhost:5173** en el navegador. Para cortarlo, `Ctrl + C` en la terminal.
+
+> No se puede abrir `index.html` con doble clic: el proyecto usa módulos de JavaScript e importa el CSS desde `main.js`, y eso lo resuelve Vite.
+
+### Versión final (build)
 
 ```bash
-npm install          # instala Vitest
+npm run build     # arma la versión final en la carpeta dist/
+npm run preview   # la sirve en http://localhost:4173 para probarla
+```
+
+### Cómo jugar
+
+Pongan los nombres y arranca. En tu turno tocá **Tirar dado** (o `Espacio`) y después la columna donde va el dado (o `1`, `2`, `3`).
+
+## Cómo correr los tests
+
+```bash
 npm test             # corre los tests una vez
 npm run test:watch   # los vuelve a correr cada vez que guardás
 ```
 
-(El `package.json` con Vitest lo arma la primera tarea de Juan, ver abajo.)
-
 ## Estructura de carpetas
 
 ```
+index.html          la página: header, main con las pantallas y footer
+public/
+  favicon.svg
 src/
-  logic/
+  main.js           conecta la página con el juego (clics, teclado, pantallas)
+  style.css         estilos
+  ui/
+    render.js       dibuja tableros, dados y puntajes
+  logic/            reglas del juego, sin DOM
     Column.js
     Player.js
     Game.js
