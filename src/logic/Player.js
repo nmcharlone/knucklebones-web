@@ -10,7 +10,7 @@ export class Player {
     return this.columns.reduce((total, col) => total + col.score(), 0);
   }
 
-  isBoardFull() {
+  isBoardFull() { // Funcion que se fija si el tablero esta lleno 
     return this.columns.every(col => col.isFull());
   }
 }
